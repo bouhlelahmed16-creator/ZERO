@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ZERO</title>
+<meta name="claude:search" content="ZERO is a black-and-white marketplace where developers publish their work, sell or share it, and get hired for custom commissions. Browse websites, apps, operating systems and command-line tools, submit a project, and send a creator a hire request. Looks like a modern, minimal product site in the style of Vercel or Linear.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--fg:#000;--line:#E5E5E5;--mute:#6b6b6b;--soft:#fafafa;color-scheme:light dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--fg:#fff;--line:#262626;--mute:#a1a1a1;--soft:#0a0a0a}:root:not([data-theme="light"]) .gen{filter:invert(1)}}
+:root[data-theme="dark"]{--bg:#000;--fg:#fff;--line:#262626;--mute:#a1a1a1;--soft:#0a0a0a}
+:root[data-theme="dark"] .gen{filter:invert(1)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:'Inter',system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+.mono,.tag,.badge,label small{font-family:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);z-index:20}
+.bar{max-width:1200px;margin:0 auto;padding:12px 24px;display:grid;grid-template-columns:auto 1fr auto;gap:24px;align-items:center}
+.brand{font-weight:600;font-size:20px;letter-spacing:.28em}
+.tabs{display:flex;gap:2px;justify-content:center;overflow-x:auto;scrollbar-width:none}
+.tab{background:none;border:0;padding:7px 14px;cursor:pointer;white-space:nowrap;color:var(--mute);font-size:14px;border-radius:999px;font-weight:500}
+.tab:hover{color:var(--fg);background:var(--soft)}
+.tab.on{color:var(--bg);background:var(--fg)}
+.acts{display:flex;gap:8px}
+.btn{border:1px solid var(--line);background:var(--bg);padding:8px 16px;cursor:pointer;font-weight:500;font-size:14px;white-space:nowrap;display:inline-block;text-align:center;border-radius:999px;transition:background .15s,color .15s,border-color .15s}
+.btn:hover{border-color:var(--fg)}
+.btn.solid{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.btn.solid:hover{opacity:.85}
+.btn.block{width:100%;padding:12px 16px;font-size:15px}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+main{max-width:1200px;margin:0 auto;padding:48px 24px 96px}
+.hero{padding:56px 0 48px;text-align:center}
+.hero h1{margin:0 auto 20px;max-width:900px}
+.hero p{margin:0 auto 32px;max-width:520px;color:var(--mute);font-size:18px}
+.hero .row{justify-content:center}
+h1{font-size:clamp(40px,7vw,84px);line-height:1;letter-spacing:-.045em;margin:0 0 12px;font-weight:600}
+h1.s{font-size:clamp(32px,5vw,52px);letter-spacing:-.035em}
+h2{font-size:20px;margin:0 0 16px;letter-spacing:-.02em;font-weight:600}
+.sub{color:var(--mute);margin:0 0 32px;max-width:520px}
+.tools{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:24px}
+.tools input[type=search]{flex:1 1 240px;border-radius:999px;padding-left:18px}
+input,select,textarea{width:100%;border:1px solid var(--line);background:var(--bg);padding:11px 14px;border-radius:10px}
+input:focus,select:focus,textarea:focus{border-color:var(--fg);outline:none}
+textarea{min-height:110px;resize:vertical}
+.seg{display:flex;border:1px solid var(--line);flex-wrap:wrap;border-radius:999px;padding:3px;gap:2px}
+.seg button{background:none;border:0;padding:7px 14px;cursor:pointer;font-size:14px;color:var(--mute);border-radius:999px;font-weight:500}
+.seg button.on{background:var(--fg);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{border:1px solid var(--line);display:flex;flex-direction:column;background:var(--bg);border-radius:16px;overflow:hidden;transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--fg);transform:translateY(-2px)}
+.art{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;filter:grayscale(1);background:var(--soft)}
+.card .art{border-bottom:1px solid var(--line)}
+.cb{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.cb h3{margin:0;font-size:18px;font-weight:600;letter-spacing:-.02em}
+.cb p{margin:0;color:var(--mute);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.by{font-size:12px;color:var(--mute)}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:11px;border:1px solid var(--line);padding:2px 9px;border-radius:999px}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+.badge{font-size:11px;font-weight:500;border:1px solid var(--fg);padding:3px 10px;border-radius:999px}
+.badge.fill{background:var(--fg);color:var(--bg)}
+.badge.dash{border-style:dashed}
+.empty{border:1px dashed var(--line);border-radius:16px;padding:64px 24px;text-align:center;color:var(--mute);grid-column:1/-1}
+.empty h2{color:var(--fg);margin-bottom:8px}
+.empty .btn{margin-top:16px}
+.crumb{font-size:14px;color:var(--mute);display:inline-block;margin-bottom:20px}
+.crumb:hover{color:var(--fg)}
+.det{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:48px;align-items:start}
+.gm{border:1px solid var(--line);border-radius:16px}
+.ths{display:flex;gap:8px;margin:10px 0 28px}
+.th{width:96px;padding:0;border:1px solid var(--line);background:none;cursor:pointer;opacity:.5;border-radius:10px;overflow:hidden}
+.th.on,.th:hover{opacity:1;border-color:var(--fg)}
+.th .art{border:0}
+.panel{border:1px solid var(--line);padding:24px;margin-bottom:24px;border-radius:16px}
+.panel.hire{border:1.5px solid var(--fg)}
+.price{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:34px;font-weight:500;margin:0 0 16px;letter-spacing:-.03em}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+label{display:block;font-size:14px;font-weight:500;margin:18px 0 6px}
+label small{font-weight:400;color:var(--mute);font-size:11px;margin-left:6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.note{border:1px solid var(--fg);padding:14px 16px;margin-top:16px;font-size:14px;border-radius:12px}
+.sw{display:flex;align-items:center;gap:12px;cursor:pointer;margin:22px 0 0;font-weight:500}
+.sw input{position:absolute;opacity:0;width:1px;height:1px}
+.sw i{width:44px;height:26px;border:1px solid var(--fg);position:relative;flex:none;border-radius:999px}
+.sw i::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;background:var(--fg);border-radius:50%;transition:transform .15s}
+.sw input:checked+i{background:var(--fg)}
+.sw input:checked+i::after{transform:translateX(18px);background:var(--bg)}
+.sw input:focus-visible+i{outline:2px solid var(--fg);outline-offset:2px}
+.form{max-width:640px}
+.dot{display:inline-block;width:10px;height:10px;border:1px solid var(--fg);border-radius:50%;margin-right:8px}
+.dot.on{background:var(--fg)}
+.ph{display:flex;justify-content:space-between;gap:24px;align-items:flex-end;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:32px;margin-bottom:32px}
+.links{display:flex;gap:16px;margin-top:12px;font-size:14px}
+.links a{border-bottom:1px solid var(--fg)}
+.req{border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px;font-size:14px}
+footer{border-top:1px solid var(--line);padding:28px 24px;text-align:center;color:var(--mute);font-size:13px}
+footer a{border-bottom:1px solid var(--line)}
+@media (max-width:960px){.grid{grid-template-columns:repeat(2,1fr)}.det{grid-template-columns:1fr}.bar{grid-template-columns:1fr auto}.tabs{grid-column:1/-1;grid-row:2;justify-content:flex-start}}
+@media (max-width:600px){.grid{grid-template-columns:1fr}.bar{padding:12px 16px}main{padding:28px 16px 64px}.two{grid-template-columns:1fr}.acts .btn{padding:8px 12px}.brand{font-size:18px}.hero{padding:32px 0}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="nav"></div>
+<div id="app"></div>
+<footer>&copy; ZERO &nbsp; <span id="inb"></span></footer>
+<script>
+const CATS=['All','Websites','Apps & Suites','Operating Systems','CLI & Tools'];
+const MODES=[['all','All'],['free','Free / Open Source'],['paid','Paid Projects'],['custom','Available for Custom Work']];
+let D=[],P={},cat=0,mode='all',q='',user='',db=null,canEdit=false,ready=false;
+const $=id=>document.getElementById(id);
+const e=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safe=u=>/^https:\/\//i.test(u||'')?u:'';
+const okImg=s=>typeof s==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(s);
+const MAIL=/^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+$/;
+const slug=s=>String(s).toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,24);
+const LS={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+user=LS.get('zero-user','');
+function art(n){let r=n*9301+49297;const R=()=>(r=(r*9301+49297)%233280)/233280;let g='';const k=n%5;
+ if(k==0)for(let i=1;i<=9;i++)g+=`<circle cx="300" cy="200" r="${i*21}" fill="none" stroke="#000" stroke-width="${(R()*4+.5).toFixed(1)}"/>`;
+ if(k==1)for(let i=0;i<24;i++){const h=R()*280+30;g+=`<rect x="${i*25+6}" y="${(400-h).toFixed(0)}" width="14" height="${h.toFixed(0)}" fill="#000"/>`}
+ if(k==2)for(let i=0;i<36;i++)g+=`<line x1="${i*20-120}" y1="400" x2="${i*20+120}" y2="0" stroke="#000" stroke-width="${(R()*3+.5).toFixed(1)}"/>`;
+ if(k==3)for(let y=0;y<9;y++)for(let x=0;x<14;x++)g+=`<circle cx="${x*43+20}" cy="${y*45+25}" r="${(R()*14).toFixed(1)}" fill="#000"/>`;
+ if(k==4)for(let i=0;i<10;i++){const s=40+i*30;g+=`<rect x="${300-s/2}" y="${200-s/2}" width="${s}" height="${s}" fill="none" stroke="#000" stroke-width="2" transform="rotate(${i*9} 300 200)"/>`}
+ return 'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400"><rect width="600" height="400" fill="#fff"/>${g}</svg>`)}
+const seed=p=>[...p.id].reduce((a,c)=>a+c.charCodeAt(0),0);
+const imgs=p=>{const l=(p.imgs||[]).filter(okImg);return l.length?l:[art(seed(p)),art(seed(p)+1),art(seed(p)+2)]};
+const imgTag=(s,cls,alt)=>`<img class="art${s.startsWith('data:image/svg')?' gen':''} ${cls||''}" src="${s}" alt="${e(alt||'')}">`;
+const tags=p=>`<div class="tags">${(p.s||[]).map(t=>`<span class="tag">${e(t)}</span>`).join('')}</div>`;
+const badges=p=>`<div class="badges">${p.p>0?`<span class="badge fill">FOR SALE - $${e(p.p)}</span>`:'<span class="badge">FREE</span>'}${p.h?'<span class="badge dash">HIRE CREATOR</span>':''}</div>`;
+const card=p=>`<a class="card" href="#p-${e(p.id)}">${imgTag(imgs(p)[0],'',p.t+' preview')}<div class="cb"><h3>${e(p.t)}</h3><p>${e(p.d)}</p><span class="by mono">@${e(p.u)}</span>${tags(p)}${badges(p)}</div></a>`;
+const prof=n=>P[n]||{bio:'',gh:'',site:'',hire:true};
+function go(h){if(location.hash==='#'+h)route();else location.hash=h}
+function setCat(i){cat=i;go('home')}
+function navHtml(home){return `<header><div class="bar"><a class="brand" href="#home" onclick="cat=0">ZERO</a><nav class="tabs" aria-label="Categories">${CATS.map((c,i)=>`<button class="tab${home&&i===cat?' on':''}" onclick="setCat(${i})">${e(c)}</button>`).join('')}</nav><div class="acts"><button class="btn" onclick="go('submit')">+ Submit Project</button>${user?`<a class="btn solid" href="#u-${e(user)}">@${e(user)}</a>`:`<button class="btn solid" onclick="go('signin')">Sign In</button>`}</div></div></header>`}
+function list(){return D.filter(p=>(cat===0||p.c===cat)&&(mode==='all'||(mode==='free'&&!(p.p>0))||(mode==='paid'&&p.p>0)||(mode==='custom'&&p.h))&&(!q||((p.t||'')+' '+(p.d||'')+' '+(p.u||'')+' '+(p.s||[]).join(' ')).toLowerCase().includes(q)))}
+function grid(){const g=$('grid');if(!g)return;const l=list();
+ g.innerHTML=!ready?'<div class="empty">Loading projects…</div>':l.length?l.map(card).join(''):D.length?'<div class="empty"><h2>No matches</h2>Clear the search or choose another filter.</div>':'<div class="empty"><h2>No projects yet</h2>Be the first to publish your work.<br><button class="btn solid" onclick="go(\'submit\')">+ Submit Project</button></div>'}
+function setMode(m){mode=m;document.querySelectorAll('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));grid()}
+function home(){
+ $('app').innerHTML=`<main><section class="hero"><h1>Proof of work, not promises.</h1><p>Publish what you’ve built. Share it, sell it, and get hired for the next one.</p><div class="row"><button class="btn solid" onclick="go('submit')">Submit your project</button><a class="btn" href="#browse" onclick="event.preventDefault();$('q').scrollIntoView({behavior:'smooth'})">Browse projects</a></div></section>
+ <div class="tools"><input type="search" id="q" placeholder="Search projects, creators, or tech" aria-label="Search" value="${e(q)}" oninput="q=this.value.trim().toLowerCase();grid()"><div class="seg" role="group" aria-label="Filter">${MODES.map(m=>`<button data-m="${m[0]}" class="${m[0]===mode?'on':''}" onclick="setMode('${m[0]}')">${m[1]}</button>`).join('')}</div></div>
+ <div class="grid" id="grid"></div></main>`;grid()}
+function setG(b){$('gm').src=b.querySelector('img').src;document.querySelectorAll('.th').forEach(x=>x.classList.toggle('on',x===b))}
+function detail(id){
+ const p=D.find(x=>x.id===id);if(!p)return ready?notFound():($('app').innerHTML='<main>Loading…</main>');
+ const im=imgs(p),demo=safe(p.demo),src=safe(p.src),buy=safe(p.buy),pr=prof(p.u);
+ $('app').innerHTML=`<main><a class="crumb" href="#home">&larr; All projects</a><div class="det"><div>
+ ${imgTag(im[0],'gm','').replace('<img','<img id="gm"')}
+ ${im.length>1?`<div class="ths">${im.map((s,i)=>`<button class="th${i?'':' on'}" onclick="setG(this)" aria-label="Preview ${i+1}">${imgTag(s,'','')}</button>`).join('')}</div>`:'<div style="height:28px"></div>'}
+ <h1 class="s">${e(p.t)}</h1><p style="font-size:18px;margin:0 0 16px">${e(p.d)}</p>
+ <p class="mono" style="font-size:13px">by <a href="#u-${e(p.u)}" style="border-bottom:1px solid var(--fg)">@${e(p.u)}</a></p>${tags(p)}
+ <p style="margin:24px 0;max-width:620px;white-space:pre-line">${e(p.long)}</p>
+ <div class="row">${demo?`<a class="btn" href="${e(demo)}" target="_blank" rel="noopener">Live demo</a>`:''}${src?`<a class="btn" href="${e(src)}" target="_blank" rel="noopener">Source code</a>`:''}</div></div>
+ <aside><div class="panel">${p.p>0?`<p class="price">$${e(p.p)}</p>${buy?`<a class="btn solid block" href="${e(buy)}" target="_blank" rel="noopener">Buy Now</a>`:'<button class="btn block" disabled>Contact the creator to buy</button>'}`:`<p class="price">Free</p>${src?`<a class="btn solid block" href="${e(src)}" target="_blank" rel="noopener">View Source</a>`:demo?`<a class="btn solid block" href="${e(demo)}" target="_blank" rel="noopener">Open project</a>`:'<button class="btn block" disabled>No link provided</button>'}`}</div>
+ <div class="panel hire"><h2>Hire @${e(p.u)} for custom work</h2>${p.h&&MAIL.test(p.mail||'')?`<form id="hf" onsubmit="hire(event,'${e(p.id)}','${e(p.u)}')"><label>Project type</label><select name="type"><option>Website</option><option>App</option><option>Operating System</option><option>CLI / Tool</option><option>Other</option></select><label>What do you need?</label><textarea name="desc" required maxlength="2000" placeholder="Describe the project, timeline, and any references."></textarea><div class="two"><div><label>Estimated budget<small>USD</small></label><input name="budget" type="number" min="0" step="50" placeholder="1500"></div><div><label>Contact email</label><input name="email" type="email" required maxlength="120" placeholder="you@company.com"></div></div><button class="btn solid block" style="margin-top:22px">Send request</button></form><div id="hn"></div>`:`<p style="color:var(--mute);margin:0">@${e(p.u)} isn’t taking commissions right now.</p>`}</div></aside></div></main>`}
+function hire(ev,pid,to){ev.preventDefault();const f=ev.target,v=n=>f.elements[n].value.trim(),p=D.find(x=>x.id===pid);if(!p||!MAIL.test(p.mail||''))return;
+ const body=`Project type: ${v('type')}\nBudget: ${v('budget')?'$'+v('budget'):'Not set'}\nReply to: ${v('email')}\n\n${v('desc')}`;
+ const href='mailto:'+p.mail+'?subject='+encodeURIComponent('ZERO: custom work request for '+p.t)+'&body='+encodeURIComponent(body);
+ f.style.display='none';$('hn').innerHTML=`<div class="note">Your request is ready. <a href="${e(href)}" target="_blank" rel="noopener" style="border-bottom:1px solid var(--fg)">Open the email draft</a> and press send. Or write to ${e(p.mail)} directly.</div>`}
+function profile(n){
+ const k=slug(n),ps=D.filter(p=>p.u===k);if(!ps.length&&!P[k])return ready?notFound():($('app').innerHTML='<main>Loading…</main>');
+ const pr=prof(k);
+ $('app').innerHTML=`<main><div class="ph"><div><h1 class="s">@${e(k)}</h1><p style="max-width:560px;margin:0 0 16px">${e(pr.bio||'No bio yet.')}</p><span><span class="dot${pr.hire?' on':''}"></span>${pr.hire?'Available for Hire':'Not available for hire'}</span><div class="links">${safe(pr.gh)?`<a href="${e(pr.gh)}" target="_blank" rel="noopener">GitHub</a>`:''}${safe(pr.site)?`<a href="${e(pr.site)}" target="_blank" rel="noopener">Portfolio</a>`:''}</div></div><div class="row">${k===user?`<button class="btn" onclick="go('signin')">Edit profile</button>`:''}<span class="mono" style="font-size:14px;align-self:center">${ps.length} project${ps.length===1?'':'s'}</span></div></div>
+ <div class="grid">${ps.map(card).join('')||'<div class="empty">No published projects yet.</div>'}</div></main>`}
+function submit(){
+ $('app').innerHTML=`<main><a class="crumb" href="#home">&larr; All projects</a><h1 class="s">Submit a project</h1><p class="sub">Show what you built. Add a price to sell it, and switch on custom hire to take commissions.</p>
+ <form class="form" onsubmit="send(event)"><label>Your username</label><input name="u" required maxlength="24" pattern="[A-Za-z0-9]+" title="Letters and numbers only" value="${e(user)}"><label>Title</label><input name="t" required maxlength="60"><label>Description<small>one line</small></label><input name="d" required maxlength="120"><label>Details</label><textarea name="long" maxlength="1200"></textarea>
+ <div class="two"><div><label>Category</label><select name="c">${CATS.slice(1).map((c,i)=>`<option value="${i+1}">${e(c)}</option>`).join('')}</select></div><div><label>Tech stack<small>comma separated</small></label><input name="s" required placeholder="React, Rust, Python"></div></div>
+ <div class="two"><div><label>Pricing</label><select name="pm" onchange="pr.disabled=buy.disabled=this.value==='free'"><option value="free">Free</option><option value="paid">Paid</option></select></div><div><label>Price<small>USD</small></label><input id="pr" name="p" type="number" min="1" step="1" disabled placeholder="49"></div></div>
+ <label>Purchase link<small>https, where buyers pay you</small></label><input id="buy" name="buy" type="url" disabled placeholder="https://">
+ <div class="two"><div><label>Live demo URL<small>optional</small></label><input name="demo" type="url" placeholder="https://"></div><div><label>Source URL<small>optional</small></label><input name="src" type="url" placeholder="https://"></div></div>
+ <label>Preview images<small>up to 3, optional</small></label><input type="file" name="f" accept="image/*" multiple>
+ <label class="sw"><input type="checkbox" name="h" checked onchange="mail.required=this.checked"><i></i>Available for custom hire</label>
+ <label>Contact email for hire requests<small>shown publicly on your project</small></label><input id="mail" name="mail" type="email" required maxlength="120" placeholder="you@domain.com">
+ <button class="btn solid block" style="margin-top:28px">Publish project</button><div id="sn"></div></form></main>`}
+function shrink(file){return new Promise(res=>{const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const w=Math.min(800,i.width),h=Math.round(i.height*w/i.width),c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(i,0,0,w,h);res(c.toDataURL('image/jpeg',.6))};i.onerror=()=>res('');i.src=r.result};r.onerror=()=>res('');r.readAsDataURL(file)})}
+async function send(ev){ev.preventDefault();const f=ev.target,v=n=>f.elements[n].value.trim(),b=f.querySelector('button.solid');b.disabled=true;
+ let im=[],tot=0;for(const file of [...f.elements.f.files].slice(0,3)){const s=await shrink(file);if(s&&tot+s.length<200000){im.push(s);tot+=s.length}}
+ const u=slug(v('u'));if(!u){b.disabled=false;return}
+ const id='p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+ const paid=f.elements.pm.value==='paid';
+ const p={id,t:v('t'),d:v('d'),long:v('long'),c:+f.elements.c.value,u,s:v('s').split(',').map(x=>x.trim()).filter(Boolean).slice(0,6),p:paid?Math.max(1,Math.round(+v('p')||1)):0,buy:paid?safe(v('buy')):'',h:f.elements.h.checked&&MAIL.test(v('mail')),mail:MAIL.test(v('mail'))?v('mail'):'',demo:safe(v('demo')),src:safe(v('src')),imgs:im,ts:Date.now()};
+ try{if(db)await db.collection('projects').doc(id).set(p);else{LS.set('zero-local',[p,...LS.get('zero-local',[])]);D=[p,...D]}
+  user=u;LS.set('zero-user',u);go('p-'+id)}
+ catch{b.disabled=false;$('sn').innerHTML='<div class="note">Couldn’t publish. Sign in to Claude and try again.</div>'}}
+function signin(){
+ const pr=prof(user);
+ $('app').innerHTML=`<main><h1 class="s">${user?'Your profile':'Sign in'}</h1><p class="sub">Choose a username. Your projects and profile appear under it.</p>
+ <form class="form" onsubmit="login(event)"><label>Username</label><input name="u" required maxlength="24" pattern="[A-Za-z0-9]+" title="Letters and numbers only" value="${e(user)}"><label>Short bio</label><textarea name="bio" maxlength="300">${e(pr.bio)}</textarea><div class="two"><div><label>GitHub URL</label><input name="gh" type="url" placeholder="https://github.com/you" value="${e(pr.gh)}"></div><div><label>Portfolio URL</label><input name="site" type="url" placeholder="https://" value="${e(pr.site)}"></div></div>
+ <label class="sw"><input type="checkbox" name="h" ${pr.hire?'checked':''}><i></i>Available for hire</label><button class="btn solid block" style="margin-top:28px">${user?'Save profile':'Continue'}</button>${user?`<button type="button" class="btn block" style="margin-top:8px" onclick="user='';LS.set('zero-user','');go('home')">Sign out</button>`:''}</form></main>`}
+async function login(ev){ev.preventDefault();const f=ev.target,v=n=>f.elements[n].value.trim(),u=slug(v('u'));if(!u)return;
+ const d={bio:v('bio'),gh:safe(v('gh')),site:safe(v('site')),hire:f.elements.h.checked};
+ user=u;LS.set('zero-user',u);P[u]=d;try{if(db)await db.collection('profiles').doc(u).set(d)}catch{}go('u-'+u)}
+async function inbox(){
+ if(!canEdit||!db)return notFound();
+ $('app').innerHTML='<main><h1 class="s">Hire requests</h1><div id="rq">Loading…</div></main>';
+ try{const s=await db.collection('requests').orderBy('ts','desc').limit(100).get();
+  $('rq').innerHTML=s.docs.map(d=>d.data()).map(r=>`<div class="req"><b>${e(r.type)}</b> for @${e(r.to)} &middot; <span class="mono">${e(r.budget?'$'+r.budget:'no budget')}</span><br>${e(r.email)}<p style="margin:8px 0 0;white-space:pre-line">${e(r.desc)}</p></div>`).join('')||'<div class="empty">No requests yet.</div>'}
+ catch{$('rq').textContent='Couldn’t load requests.'}}
+function notFound(){$('app').innerHTML='<main><h1 class="s">Not found</h1><p class="sub">That page doesn’t exist.</p><a class="btn solid" href="#home">Back to projects</a></main>'}
+function route(){
+ const h=location.hash.slice(1)||'home',isHome=h==='home';
+ $('nav').innerHTML=navHtml(isHome);
+ if(isHome)home();else if(h.startsWith('p-'))detail(h.slice(2));else if(h.startsWith('u-'))profile(h.slice(2));else if(h==='submit')submit();else if(h==='signin')signin();else if(h==='inbox')inbox();else notFound();
+ window.scrollTo(0,0)}
+function refresh(){const h=location.hash.slice(1)||'home',a=document.activeElement;
+ if(h==='home')grid();else if((h.startsWith('p-')||h.startsWith('u-'))&&!(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))){const y=scrollY;route();scrollTo(0,y)}}
+async function boot(){
+ D=LS.get('zero-local',[]);route();
+ setTimeout(()=>{if(!ready){ready=true;refresh()}},10000);
+ try{db=window.claude&&await claude.use('db')}catch{db=null}
+ try{const us=window.claude&&await claude.use('user');canEdit=!!(us&&await us.canEdit());if(canEdit)$('inb').innerHTML='<a href="#inbox">Inbox</a>'}catch{}
+ if(!db){ready=true;refresh();return}
+ db.collection('projects').orderBy('ts','desc').onSnapshot(s=>{D=s.docs.map(d=>({...d.data(),id:d.id}));ready=true;refresh()},()=>{ready=true;refresh()});
+ db.collection('profiles').onSnapshot(s=>{P={};s.docs.forEach(d=>P[d.id]=d.data());refresh()},()=>{})}
+window.addEventListener('hashchange',route);boot();
+</script>
+</body>
+</html>
